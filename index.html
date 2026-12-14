@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00adef">
+  <meta name="description" content="CIU Benefits Registration">
+  <title>CIU Benefits Registration</title>
+
+  <style>
+    :root {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #631316;
+      background: #fff;
+      --blue: #00adef;
+      --burgundy: #631316;
+      --muted: #70484a;
+      --line: #d7eaf0;
+      --white: #fff;
+      --success: #176b45;
+      --success-bg: #eef9f2;
+      --error: #a12626;
+      --error-bg: #fff2f1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 280px;
+      margin: 0;
+      background: transparent;
+      color: var(--burgundy);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .top-accent {
+      height: 7px;
+      background: var(--blue);
+    }
+
+    .page {
+      width: min(100% - 24px, 760px);
+      margin: 24px auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 14px;
+      color: var(--burgundy);
+      font-size: 0.8rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 11px;
+      height: 11px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: 0 12px 34px rgb(38 83 96 / 8%);
+    }
+
+    .card-header {
+      padding: 25px 28px 21px;
+      border-bottom: 4px solid var(--blue);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: var(--burgundy);
+      font-size: clamp(1.55rem, 5vw, 2rem);
+      line-height: 1.2;
+    }
+
+    .intro {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    form {
+      padding: 24px 28px 27px;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px 15px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .required {
+      color: var(--burgundy);
+    }
+
+    .input-wrap {
+      min-height: 47px;
+      overflow: hidden;
+      border: 1px solid #a8dfee;
+      border-radius: 9px;
+      background: var(--white);
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--blue);
+      outline: 3px solid rgb(0 173 239 / 20%);
+    }
+
+    .input-wrap.invalid {
+      border-color: var(--error);
+    }
+
+    .input-wrap.valid {
+      border-color: #7ebd9d;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      min-height: 45px;
+      padding: 10px 12px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--burgundy);
+    }
+
+    input::placeholder {
+      color: #947c7d;
+      opacity: 0.85;
+    }
+
+    .feedback {
+      min-height: 1.25em;
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+
+    .feedback.error {
+      color: var(--error);
+    }
+
+    .feedback.success {
+      color: var(--success);
+    }
+
+    .button-row {
+      display: flex;
+      margin-top: 22px;
+    }
+
+    .button {
+      min-height: 46px;
+      padding: 11px 18px;
+      border: 2px solid var(--burgundy);
+      border-radius: 9px;
+      background: var(--burgundy);
+      color: var(--white);
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: var(--white);
+      color: var(--burgundy);
+    }
+
+    .button:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .button:disabled {
+      cursor: wait;
+      opacity: 0.7;
+    }
+
+    .status {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .status[data-kind="error"],
+    .status[data-kind="success"] {
+      display: block;
+    }
+
+    .status[data-kind="error"] {
+      border: 1px solid #efc5c3;
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .status[data-kind="success"] {
+      border: 1px solid #c6e5d3;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .footnote {
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        width: min(100% - 16px, 760px);
+        margin: 14px auto;
+      }
+
+      .card-header {
+        padding: 21px 18px 18px;
+      }
+
+      form {
+        padding: 19px 18px 22px;
+      }
+
+      .fields {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .button-row .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-accent" aria-hidden="true"></div>
+
+  <main class="page">
+    <p class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Club &amp; Institute Union
+    </p>
+
+    <section class="card" aria-labelledby="page-title">
+      <header class="card-header">
+        <h1 id="page-title">CIU Benefits Registration</h1>
+        <p class="intro">Enter your details below.</p>
+      </header>
+
+      <form id="registration-form" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="first-name">
+              First name <span class="required" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrap" id="first-name-wrap">
+              <input
+                id="first-name"
+                name="firstName"
+                type="text"
+                autocomplete="given-name"
+                maxlength="80"
+                required
+              >
+            </div>
+            <p class="feedback" id="first-name-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="last-name">
+              Last name <span class="required" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrap" id="last-name-wrap">
+              <input
+                id="last-name"
+                name="lastName"
+                type="text"
+                autocomplete="family-name"
+                maxlength="80"
+                required
+              >
+            </div>
+            <p class="feedback" id="last-name-feedback" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="branch-club-number">
+              Branch/Club number
+              <span class="required" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrap" id="branch-club-number-wrap">
+              <input
+                id="branch-club-number"
+                name="branchClubNumber"
+                type="text"
+                inputmode="text"
+                autocomplete="off"
+                placeholder="9800/1043"
+                maxlength="9"
+                aria-describedby="branch-club-number-feedback"
+                required
+              >
+            </div>
+            <p
+              class="feedback"
+              id="branch-club-number-feedback"
+              aria-live="polite"
+            >Enter 4 branch digits, a slash, then 4 club digits.</p>
+          </div>
+
+          <div class="field">
+            <label for="membership-number">
+              6-digit membership number
+              <span class="required" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrap" id="membership-number-wrap">
+              <input
+                id="membership-number"
+                name="membershipNumber"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="100025"
+                maxlength="6"
+                aria-describedby="membership-number-feedback"
+                required
+              >
+            </div>
+            <p
+              class="feedback"
+              id="membership-number-feedback"
+              aria-live="polite"
+            >Enter 6 numeric digits.</p>
+          </div>
+
+          <div class="field">
+            <label for="email">
+              Email address <span class="required" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrap" id="email-wrap">
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                placeholder="name@example.com"
+                aria-describedby="email-feedback"
+                required
+              >
+            </div>
+            <p class="feedback" id="email-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button class="button" id="submit-button" type="submit">
+            Submit registration
+          </button>
+        </div>
+
+        <div
+          class="status"
+          id="form-status"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <p class="footnote">
+          Fields marked * are required. Membership eligibility and number
+          availability must be checked by the registration service.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /*
+       * Set this to your deployed HTTPS backend API base URL.
+       * Do not put passwords, admin credentials or secret keys in this file.
+       *
+       * Expected endpoints:
+       *   POST /membership/check
+       *     Request:  { branchNumber, clubNumber, membershipNumber }
+       *     Response: { valid: true } or
+       *               { valid: false, message?: "..." }
+       *
+       *   POST /registrations
+       *     Request:  { firstName, lastName, branchNumber, clubNumber,
+       *                 membershipNumber, email }
+       *     Response: { success: true, message?: "..." }
+       *
+       * The backend must re-check eligibility and duplicate use when saving.
+       */
+      const API_BASE_URL = "";
+
+      const form = document.getElementById("registration-form");
+      const submitButton = document.getElementById("submit-button");
+      const formStatus = document.getElementById("form-status");
+
+      const fields = {
+        firstName: document.getElementById("first-name"),
+        lastName: document.getElementById("last-name"),
+        branchClubNumber: document.getElementById("branch-club-number"),
+        membershipNumber: document.getElementById("membership-number"),
+        email: document.getElementById("email")
+      };
+
+      let membershipTimer;
+      let membershipController;
+
+      function getApiBase() {
+        return API_BASE_URL.trim().replace(/\/+$/, "");
+      }
+
+      function setFeedback(field, message, kind = "") {
+        const feedback = document.getElementById(field.id + "-feedback");
+        const wrap = document.getElementById(field.id + "-wrap");
+
+        feedback.textContent = message;
+        feedback.className = "feedback" + (kind ? " " + kind : "");
+
+        wrap.classList.remove("invalid", "valid");
+        field.removeAttribute("aria-invalid");
+
+        if (kind === "error") {
+          wrap.classList.add("invalid");
+          field.setAttribute("aria-invalid", "true");
+        } else if (kind === "success") {
+          wrap.classList.add("valid");
+        }
+      }
+
+      function setStatus(message, kind) {
+        formStatus.textContent = message;
+        formStatus.dataset.kind = kind;
+      }
+
+      function clearStatus() {
+        formStatus.textContent = "";
+        formStatus.removeAttribute("data-kind");
+      }
+
+      function getBranchAndClub() {
+        const match = /^(\d{4})\/(\d{4})$/.exec(
+          fields.branchClubNumber.value.trim()
+        );
+
+        if (!match) return null;
+
+        return {
+          branchNumber: match[1],
+          clubNumber: match[2]
+        };
+      }
+
+      function checkName(field, label) {
+        if (!field.value.trim()) {
+          setFeedback(field, label + " is required.", "error");
+          return false;
+        }
+
+        setFeedback(field, "");
+        return true;
+      }
+
+      function checkBranchClubNumber() {
+        const value = fields.branchClubNumber.value.trim();
+
+        if (!value) {
+          setFeedback(fields.branchClubNumber, "Branch/Club number is required.", "error");
+          return false;
+        }
+
+        if (!getBranchAndClub()) {
+          setFeedback(
+            fields.branchClubNumber,
+            "Use 4 branch digits, a slash, then 4 club digits (for example, 9800/1043).",
+            "error"
+          );
+          return false;
+        }
+
+        setFeedback(fields.branchClubNumber, "Format looks correct.", "success");
+        return true;
+      }
+
+      function checkMembershipNumber() {
+        const value = fields.membershipNumber.value.trim();
+
+        if (!value) {
+          setFeedback(fields.membershipNumber, "Membership number is required.", "error");
+          return false;
+        }
+
+        if (!/^\d{6}$/.test(value)) {
+          setFeedback(
+            fields.membershipNumber,
+            "Enter exactly 6 numeric digits.",
+            "error"
+          );
+          return false;
+        }
+
+        setFeedback(fields.membershipNumber, "Format looks correct.", "success");
+        return true;
+      }
+
+      function checkEmail() {
+        const value = fields.email.value.trim();
+
+        if (!value) {
+          setFeedback(fields.email, "Email address is required.", "error");
+          return false;
+        }
+
+        if (!fields.email.checkValidity()) {
+          setFeedback(fields.email, "Enter a valid email address.", "error");
+          return false;
+        }
+
+        setFeedback(fields.email, "Email format looks correct.", "success");
+        return true;
+      }
+
+      function cancelPendingMembershipCheck() {
+        window.clearTimeout(membershipTimer);
+
+        if (membershipController) {
+          membershipController.abort();
+          membershipController = null;
+        }
+      }
+
+      function scheduleMembershipCheck() {
+        cancelPendingMembershipCheck();
+
+        const branchClub = getBranchAndClub();
+        const membershipNumber = fields.membershipNumber.value.trim();
+
+        if (!branchClub || !/^\d{6}$/.test(membershipNumber)) {
+          return;
+        }
+
+        const apiBase = getApiBase();
+
+        if (!apiBase) {
+          setFeedback(
+            fields.membershipNumber,
+            "Format looks correct. Eligibility will be checked when the backend is connected.",
+            ""
+          );
+          return;
+        }
+
+        membershipTimer = window.setTimeout(async () => {
+          membershipController = new AbortController();
+
+          try {
+            const response = await fetch(apiBase + "/membership/check", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                branchNumber: branchClub.branchNumber,
+                clubNumber: branchClub.clubNumber,
+                membershipNumber
+              }),
+              signal: membershipController.signal
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+              setFeedback(
+                fields.membershipNumber,
+                "Could not check these details right now. Try again before submitting.",
+                "error"
+              );
+              return;
+            }
+
+            if (result.valid === true) {
+              setFeedback(
+                fields.membershipNumber,
+                result.message || "Membership details passed the initial check.",
+                "success"
+              );
+            } else {
+              setFeedback(
+                fields.membershipNumber,
+                result.message || "These membership details could not be verified.",
+                "error"
+              );
+            }
+          } catch (error) {
+            if (error.name !== "AbortError") {
+              setFeedback(
+                fields.membershipNumber,
+                "Could not reach the registration service. Try again before submitting.",
+                "error"
+              );
+            }
+          }
+        }, 450);
+      }
+
+      function clearFieldFeedback() {
+        for (const field of Object.values(fields)) {
+          setFeedback(field, "");
+        }
+      }
+
+      fields.firstName.addEventListener("input", () => {
+        if (fields.firstName.value.trim()) {
+          checkName(fields.firstName, "First name");
+        } else {
+          setFeedback(fields.firstName, "");
+        }
+        clearStatus();
+      });
+
+      fields.lastName.addEventListener("input", () => {
+        if (fields.lastName.value.trim()) {
+          checkName(fields.lastName, "Last name");
+        } else {
+          setFeedback(fields.lastName, "");
+        }
+        clearStatus();
+      });
+
+      fields.branchClubNumber.addEventListener("input", () => {
+        cancelPendingMembershipCheck();
+
+        if (fields.branchClubNumber.value.trim()) {
+          checkBranchClubNumber();
+        } else {
+          setFeedback(
+            fields.branchClubNumber,
+            "Enter 4 branch digits, a slash, then 4 club digits."
+          );
+        }
+
+        scheduleMembershipCheck();
+        clearStatus();
+      });
+
+      fields.membershipNumber.addEventListener("input", () => {
+        cancelPendingMembershipCheck();
+
+        if (fields.membershipNumber.value.trim()) {
+          checkMembershipNumber();
+        } else {
+          setFeedback(fields.membershipNumber, "Enter 6 numeric digits.");
+        }
+
+        scheduleMembershipCheck();
+        clearStatus();
+      });
+
+      fields.email.addEventListener("input", () => {
+        if (fields.email.value.trim()) {
+          checkEmail();
+        } else {
+          setFeedback(fields.email, "");
+        }
+        clearStatus();
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        clearStatus();
+        cancelPendingMembershipCheck();
+
+        const checks = [
+          checkName(fields.firstName, "First name"),
+          checkName(fields.lastName, "Last name"),
+          checkBranchClubNumber(),
+          checkMembershipNumber(),
+          checkEmail()
+        ];
+
+        if (checks.includes(false)) {
+          setStatus("Please correct the highlighted fields and try again.", "error");
+          form.querySelector('[aria-invalid="true"]')?.focus();
+          return;
+        }
+
+        const apiBase = getApiBase();
+
+        if (!apiBase) {
+          setStatus(
+            "The form is ready, but registration is not connected yet. Configure the backend API before collecting submissions.",
+            "error"
+          );
+          return;
+        }
+
+        const branchClub = getBranchAndClub();
+
+        const payload = {
+          firstName: fields.firstName.value.trim(),
+          lastName: fields.lastName.value.trim(),
+          branchNumber: branchClub.branchNumber,
+          clubNumber: branchClub.clubNumber,
+          membershipNumber: fields.membershipNumber.value.trim(),
+          email: fields.email.value.trim()
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting…";
+
+        try {
+          const response = await fetch(apiBase + "/registrations", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json().catch(() => ({}));
+
+          if (!response.ok || result.success !== true) {
+            setStatus(
+              result.message || "Registration could not be completed. Please check your details and try again.",
+              "error"
+            );
+            return;
+          }
+
+          setStatus(
+            result.message || "Your registration has been submitted successfully.",
+            "success"
+          );
+
+          form.reset();
+          clearFieldFeedback();
+        } catch {
+          setStatus(
+            "Could not reach the registration service. Your registration has not been confirmed; please try again.",
+            "error"
+          );
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = "Submit registration";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
